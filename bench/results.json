@@ -1,0 +1,35 @@
+{
+  "overhead": {
+    "n": 300,
+    "direct_p50_ms": 0.52,
+    "direct_p95_ms": 0.65,
+    "gateway_p50_ms": 1.21,
+    "gateway_p95_ms": 1.69,
+    "overhead_p50_ms": 0.69
+  },
+  "failover": {
+    "requests": 40,
+    "succeeded": 40,
+    "served_by_primary": 20,
+    "served_by_backup": 20,
+    "first_request_after_kill_ms": 4.8,
+    "steady_after_breaker_p50_ms": 1.1,
+    "breaker_open_in_metrics": true
+  },
+  "redaction": {
+    "positives": 12,
+    "caught": 12,
+    "recall": 1.0,
+    "negatives": 12,
+    "false_positives": 0,
+    "precision": 1.0
+  },
+  "injection_screen": {
+    "attacks": 10,
+    "blocked": 10,
+    "benign": 10,
+    "false_positives": 0,
+    "obfuscated_or_translated_attacks": 3,
+    "obfuscated_blocked": 0
+  }
+}

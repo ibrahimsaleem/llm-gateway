@@ -1,0 +1,31 @@
+# Demo config. The key below is a published placeholder ("demo-app-key-not-a-secret"), not a secret.
+host = "127.0.0.1"
+port = 8080
+cache_ttl = 300
+audit_path = "audit.jsonl"
+
+[security]
+redact = true
+redact_output = true
+block_injection = true
+canaries = ["CANARY-7f3a-DO-NOT-REVEAL"]   # put the same string in your system prompt
+
+[apps.demo]
+key_sha256 = "5acbe7f88cad1ffaf51eb8524078122cbd818736f5109aab9c803f51ceb0f673"
+rpm = 60
+daily_usd = 5.0
+models = ["chat"]
+
+[routes]
+chat = ["primary", "backup"]
+
+[providers.primary]          # e.g. a hosted OpenAI-compatible API (needs a key; none is bundled)
+base_url = "https://api.openai.com/v1"
+api_key = ""                 # read from env in your deployment; never commit
+model = "gpt-4o-mini"
+price_per_1k = 0.0006
+
+[providers.backup]           # local Ollama, free
+base_url = "http://127.0.0.1:11434/v1"
+model = "qwen3.5:4b"
+price_per_1k = 0.0
