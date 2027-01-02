@@ -4,6 +4,8 @@
 
 **One front door for every LLM call.** An OpenAI-compatible gateway that routes to providers with automatic fallback, enforces per-app budgets and rate limits, caches repeats, and puts a security layer around every request: API-key auth, prompt-injection screening, PII redaction, an output canary check, and an audit log that never stores prompt text.
 
+<img src="docs/diagram.png" alt="Request path through the gateway controls" width="600">
+
 ## Problem
 Apps that call LLM providers directly each reinvent retries, spend caps and key handling, and nobody sees what leaves the building. A gateway makes those controls one place, and one place to audit.
 
